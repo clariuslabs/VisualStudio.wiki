@@ -5,13 +5,9 @@ An alternative way introduced in VS2010 was a new [project template](http://msdn
 For more advanced scenarios, where reusing shared artifacts (i.e. same AssemblyInfo.cs, shared images, etc.) and having a faster build cycle is needed, [Clarius.VisualStudio](https://www.nuget.org/packages/Clarius.VisualStudio) offers much smarter template authoring. We call these templates "Smart VS Templates".
 
 # Getting Started
-The starting point after installing the [NuGet package](https://www.nuget.org/packages/Clarius.VisualStudio) is to include your template content files (you can unzip them from the inital exported template) in the VSIX project, and set the BuildAction to SmartVSTemplate on the .vstemplate file:
+The starting point after installing the [NuGet package](https://www.nuget.org/packages/Clarius.VisualStudio) is to include your template content files (you can unzip them from the inital exported template) and set their build action to None. That's it!
 
-[[media/smart-template-build-action.png]]
-
-> You may need to close and reopen the solution if the SmartVSTemplate build action does not show up as a valid BuildAction
-
-Just make sure that the template content files which are code files aren't added as Compile or compilation will fail (because of the parameter replacement tokens like $safeprojectname$ and the like).
+The Smart VS Template targets will automatically find all *.vstemplate files within the project that have a BuildAction of None and process them as smart templates.
 
 Remember to add the project template's root directory to the source.extension.vsixmanifest. If you placed your template in the `T\PT\Glass Application` directory in your project, the manifest content element would be:
 
@@ -37,19 +33,19 @@ For example, if we move a `Glass Application` folder within `T\PT\Wearables\Goog
 
 ## Shared Artifacts
 
-If you deploy multiple templates, chances are that a big chunk of them are common artifacts, like AssemblyInfo.cs, maybe readme and images, etc. Rather than maintaining multiple copies of the same files and keeping them in sync, Smart VS Templates allow you to just include shared content right from the .vstemplate node. To get shared assets in the same .zip file as the template, edit the project file and add metadata to the SmartVSTemplate node as follows:
+If you deploy multiple templates, chances are that a big chunk of them are common artifacts, like AssemblyInfo.cs, maybe readme and images, etc. Rather than maintaining multiple copies of the same files and keeping them in sync, Smart VS Templates allow you to just include shared content right from the .vstemplate node. To get shared assets in the same .zip file as the template, edit the project file and add metadata to the None element as follows:
 
-	<SmartVSTemplate Include="T\PT\Wereables\Google Glass\Google Glass Application\GlassApplication.vstemplate">
+	<None Include="T\PT\Wereables\Google Glass\Google Glass Application\GlassApplication.vstemplate">
 		<Include>..\..\Shared\**\*.*</Include>
-	</SmartVSTemplate>
+	</None>
 
 The paths in the new `<Include>` metadata node are relative to the .vstemplate path. Here we're telling the Smart VS Template to include everything that's two levels up under the Shared folder, recursively. We could also just include one single file if we wanted. 
 
 Multiple inclusions are supported, by separating the paths with semi-colon:
 
-	<SmartVSTemplate Include="T\PT\Wereables\Google Glass\Google Glass Application\GlassApplication.vstemplate">
+	<None Include="T\PT\Wereables\Google Glass\Google Glass Application\GlassApplication.vstemplate">
 		<Include>..\Glass\Readme.txt;..\..\CSharp\*.cs;..\..\Shared\**\*.*</Include>
-	</SmartVSTemplate>
+	</None>
 
 Here we're including a specific text file for (say) all Glass projects, then all code files (non-recursively) from the CSharp folder an extra level up, and then all the common shared artifacts we had before.
 
