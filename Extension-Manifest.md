@@ -2,7 +2,7 @@ When creating a new Visual Studio extension project (VSPackage or VSIX or any of
 
 Since VS2010 is still very much pervasive, you can't just move to the [[2.0|http://msdn.microsoft.com/en-us/library/vstudio/hh696828.aspx]] schema. In addition, we've found that there's no really key benefit in switching to it, since all features in the 1.0 schema are supported and work pretty well. 
 
-Creating a manifest therefore that supports VS2010, 2012, 2013 and eventually 2014, is pretty simple:
+Creating a manifest therefore that supports VS2010, 2012, 2013 and eventually 2015, is pretty simple:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -25,7 +25,7 @@ Creating a manifest therefore that supports VS2010, 2012, 2013 and eventually 20
                 <Edition>Pro</Edition>
             </VisualStudio>
             <!-- Future-proof to one more version of VS -->
-            <VisualStudio Version="13.0">
+            <VisualStudio Version="14.0">
                 <Edition>Pro</Edition>
             </VisualStudio>
         </SupportedProducts>
